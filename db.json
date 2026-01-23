@@ -1,0 +1,370 @@
+{
+    "$schema": "./node_modules/json-server/schema.json",
+    "locations": [
+        {
+            "id": "1",
+            "name": "Escritório Principal",
+            "address": "Av. Paulista, 1000 - São Paulo, SP",
+            "description": "Ambiente administrativo e comercial"
+        },
+        {
+            "id": "2",
+            "name": "Centro de Dados",
+            "address": "Av. Paulista, 1000 - São Paulo, SP",
+            "description": "Sala de servidores e equipamentos de TI"
+        },
+        {
+            "id": "3",
+            "name": "Depósito",
+            "address": "Av. Paulista, 1000 - São Paulo, SP",
+            "description": "Área de armazenamento e estoque"
+        }
+    ],
+    "sensors": [
+        {
+            "id": "1",
+            "type": "temperature",
+            "locationId": "1",
+            "status": "online",
+            "unit": "°C",
+            "installedDate": "2024-01-15T08:00:00Z",
+            "description": "Escritório - Sala A"
+        },
+        {
+            "id": "2",
+            "type": "temperature",
+            "locationId": "1",
+            "status": "online",
+            "unit": "°C",
+            "installedDate": "2024-01-15T08:30:00Z",
+            "description": "Escritório - Sala B"
+        },
+        {
+            "id": "3",
+            "type": "temperature",
+            "locationId": "1",
+            "status": "alert",
+            "unit": "°C",
+            "installedDate": "2024-01-15T09:00:00Z",
+            "description": "Escritório - Sala de servidores"
+        },
+        {
+            "id": "4",
+            "type": "temperature",
+            "locationId": "1",
+            "status": "online",
+            "unit": "°C",
+            "installedDate": "2024-01-15T09:30:00Z",
+            "description": "Escritório - Sala de reuniões"
+        },
+        {
+            "id": "5",
+            "type": "temperature",
+            "locationId": "1",
+            "status": "offline",
+            "unit": "°C",
+            "installedDate": "2024-01-15T10:00:00Z",
+            "description": "Escritório - Almoxarifado"
+        },
+        {
+            "id": "6",
+            "type": "temperature",
+            "locationId": "2",
+            "status": "online",
+            "unit": "°C",
+            "installedDate": "2024-02-01T08:00:00Z",
+            "description": "Centro de dados - Zona A"
+        },
+        {
+            "id": "7",
+            "type": "temperature",
+            "locationId": "2",
+            "status": "online",
+            "unit": "°C",
+            "installedDate": "2024-02-01T08:30:00Z",
+            "description": "Centro de dados - Zona B"
+        },
+        {
+            "id": "8",
+            "type": "temperature",
+            "locationId": "2",
+            "status": "online",
+            "unit": "°C",
+            "installedDate": "2024-02-01T09:00:00Z",
+            "description": "Centro de dados - Unidade de refrigeração"
+        },
+        {
+            "id": "9",
+            "type": "temperature",
+            "locationId": "2",
+            "status": "alert",
+            "unit": "°C",
+            "installedDate": "2024-02-01T09:30:00Z",
+            "description": "Centro de dados - Corredor quente"
+        },
+        {
+            "id": "10",
+            "type": "temperature",
+            "locationId": "2",
+            "status": "online",
+            "unit": "°C",
+            "installedDate": "2024-02-01T10:00:00Z",
+            "description": "Centro de dados - Corredor frio"
+        },
+        {
+            "id": "11",
+            "type": "temperature",
+            "locationId": "3",
+            "status": "online",
+            "unit": "°C",
+            "installedDate": "2024-03-01T08:00:00Z",
+            "description": "Depósito - Seção 1"
+        },
+        {
+            "id": "12",
+            "type": "temperature",
+            "locationId": "3",
+            "status": "online",
+            "unit": "°C",
+            "installedDate": "2024-03-01T08:30:00Z",
+            "description": "Depósito - Seção 2"
+        },
+        {
+            "id": "13",
+            "type": "temperature",
+            "locationId": "3",
+            "status": "online",
+            "unit": "°C",
+            "installedDate": "2024-03-01T09:00:00Z",
+            "description": "Depósito - Câmara fria"
+        },
+        {
+            "id": "14",
+            "type": "temperature",
+            "locationId": "3",
+            "status": "online",
+            "unit": "°C",
+            "installedDate": "2024-03-01T09:30:00Z",
+            "description": "Depósito - Doca de carga"
+        },
+        {
+            "id": "15",
+            "type": "temperature",
+            "locationId": "3",
+            "status": "alert",
+            "unit": "°C",
+            "installedDate": "2024-03-01T10:00:00Z",
+            "description": "Depósito - Área administrativa"
+        }
+    ],
+    "history": [
+        {
+            "id": "1",
+            "locationId": "1",
+            "sensorId": "1",
+            "timestamp": "2026-01-17T08:00:00Z",
+            "value": 22.5,
+            "unit": "°C"
+        },
+        {
+            "id": "2",
+            "locationId": "1",
+            "sensorId": "2",
+            "timestamp": "2026-01-17T14:00:00Z",
+            "value": 23.1,
+            "unit": "°C"
+        },
+        {
+            "id": "3",
+            "locationId": "1",
+            "sensorId": "3",
+            "timestamp": "2026-01-17T20:00:00Z",
+            "value": 28.5,
+            "unit": "°C"
+        },
+        {
+            "id": "4",
+            "locationId": "1",
+            "sensorId": "4",
+            "timestamp": "2026-01-18T09:00:00Z",
+            "value": 21.8,
+            "unit": "°C"
+        },
+        {
+            "id": "5",
+            "locationId": "2",
+            "sensorId": "6",
+            "timestamp": "2026-01-18T08:00:00Z",
+            "value": 18.2,
+            "unit": "°C"
+        },
+        {
+            "id": "6",
+            "locationId": "2",
+            "sensorId": "7",
+            "timestamp": "2026-01-18T16:00:00Z",
+            "value": 17.9,
+            "unit": "°C"
+        },
+        {
+            "id": "7",
+            "locationId": "2",
+            "sensorId": "8",
+            "timestamp": "2026-01-19T10:00:00Z",
+            "value": 16.5,
+            "unit": "°C"
+        },
+        {
+            "id": "8",
+            "locationId": "2",
+            "sensorId": "9",
+            "timestamp": "2026-01-19T13:00:00Z",
+            "value": 29.8,
+            "unit": "°C"
+        },
+        {
+            "id": "9",
+            "locationId": "2",
+            "sensorId": "10",
+            "timestamp": "2026-01-19T18:00:00Z",
+            "value": 15.3,
+            "unit": "°C"
+        },
+        {
+            "id": "10",
+            "locationId": "3",
+            "sensorId": "11",
+            "timestamp": "2026-01-20T08:00:00Z",
+            "value": 19.7,
+            "unit": "°C"
+        },
+        {
+            "id": "11",
+            "locationId": "3",
+            "sensorId": "12",
+            "timestamp": "2026-01-20T14:00:00Z",
+            "value": 20.2,
+            "unit": "°C"
+        },
+        {
+            "id": "12",
+            "locationId": "3",
+            "sensorId": "13",
+            "timestamp": "2026-01-20T09:00:00Z",
+            "value": 4.5,
+            "unit": "°C"
+        },
+        {
+            "id": "13",
+            "locationId": "3",
+            "sensorId": "14",
+            "timestamp": "2026-01-20T16:00:00Z",
+            "value": 12.8,
+            "unit": "°C"
+        },
+        {
+            "id": "14",
+            "locationId": "3",
+            "sensorId": "15",
+            "timestamp": "2026-01-21T10:00:00Z",
+            "value": 26.3,
+            "unit": "°C"
+        },
+        {
+            "id": "15",
+            "locationId": "1",
+            "sensorId": "1",
+            "timestamp": "2026-01-21T11:00:00Z",
+            "value": 22.8,
+            "unit": "°C"
+        },
+        {
+            "id": "16",
+            "locationId": "2",
+            "sensorId": "6",
+            "timestamp": "2026-01-21T13:00:00Z",
+            "value": 18.5,
+            "unit": "°C"
+        },
+        {
+            "id": "17",
+            "locationId": "3",
+            "sensorId": "11",
+            "timestamp": "2026-01-21T15:00:00Z",
+            "value": 19.9,
+            "unit": "°C"
+        },
+        {
+            "id": "18",
+            "locationId": "1",
+            "sensorId": "3",
+            "timestamp": "2026-01-22T09:00:00Z",
+            "value": 27.9,
+            "unit": "°C"
+        },
+        {
+            "id": "19",
+            "locationId": "2",
+            "sensorId": "9",
+            "timestamp": "2026-01-22T12:00:00Z",
+            "value": 30.2,
+            "unit": "°C"
+        },
+        {
+            "id": "20",
+            "locationId": "3",
+            "sensorId": "13",
+            "timestamp": "2026-01-22T17:00:00Z",
+            "value": 4.1,
+            "unit": "°C"
+        },
+        {
+            "id": "21",
+            "locationId": "1",
+            "sensorId": "2",
+            "timestamp": "2026-01-23T08:00:00Z",
+            "value": 23.5,
+            "unit": "°C"
+        },
+        {
+            "id": "22",
+            "locationId": "1",
+            "sensorId": "4",
+            "timestamp": "2026-01-23T10:00:00Z",
+            "value": 22.1,
+            "unit": "°C"
+        },
+        {
+            "id": "23",
+            "locationId": "2",
+            "sensorId": "7",
+            "timestamp": "2026-01-23T09:00:00Z",
+            "value": 18.0,
+            "unit": "°C"
+        },
+        {
+            "id": "24",
+            "locationId": "2",
+            "sensorId": "8",
+            "timestamp": "2026-01-23T11:00:00Z",
+            "value": 17.2,
+            "unit": "°C"
+        },
+        {
+            "id": "25",
+            "locationId": "3",
+            "sensorId": "12",
+            "timestamp": "2026-01-23T08:30:00Z",
+            "value": 20.5,
+            "unit": "°C"
+        },
+        {
+            "id": "26",
+            "locationId": "3",
+            "sensorId": "14",
+            "timestamp": "2026-01-23T12:00:00Z",
+            "value": 13.2,
+            "unit": "°C"
+        }
+    ]
+}
