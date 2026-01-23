@@ -1,0 +1,92 @@
+'use client';
+
+import { Sensor } from '@/schemas/sensor.schema';
+import { Location } from '@/schemas/location.schema';
+import { History } from '@/schemas/history.schema';
+
+import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
+
+type DashboardProviderProps = {
+    children: ReactNode;
+};
+
+type DashboardContextData = {
+    locations: Location[];
+    sensors: Sensor[];
+    history: History[];
+    isLoading: boolean;
+    error: string | null;
+    refreshData: () => Promise<void>;
+};
+
+
+export const DashboardContext = createContext<DashboardContextData>({} as DashboardContextData);
+
+export function DashboardProvider({ children }: DashboardProviderProps) {
+    const [locations, setLocations] = useState<Location[]>([]);
+    const [sensors, setSensors] = useState<Sensor[]>([]);
+    const [history, setHistory] = useState<History[]>([]);
+
+    const [isLoading, setIsLoading] = useState<boolean>(false);
+    const [error, setError] = useState<string | null>(null);
+
+    const fetchData = async () => {
+        setIsLoading(true);
+        setError(null);
+        try {
+            const [locationsRes, sensorsRes, historyRes] = await Promise.all([
+                fetch('http://localhost:3001/locations'),
+                fetch('http://localhost:3001/sensors'),
+                fetch('http://localhost:3001/history'),
+            ]);
+
+            if (!locationsRes.ok || !sensorsRes.ok || !historyRes.ok) {
+                throw new Error('Network response was not ok');
+            }
+            const locationsData: Location[] = await locationsRes.json();
+            const sensorsData: Sensor[] = await sensorsRes.json();
+            const historyData: History[] = await historyRes.json();
+
+            console.log('Fetched locations:', locationsData);
+            console.log('Fetched sensors:', sensorsData);
+            console.log('Fetched history:', historyData);
+
+            setLocations(locationsData);
+            setSensors(sensorsData);
+            setHistory(historyData);
+
+        } catch (err) {
+            setError('Failed to fetch data');
+        }finally {
+            setTimeout(() => {
+                setIsLoading(false);
+            }, 2000);             
+        }
+    };
+
+    useEffect(() => {
+        fetchData();
+        console.log("DashboardProvider mounted and data fetch initiated")
+    }, []);
+
+    return(
+        <DashboardContext.Provider value={{ 
+            locations, 
+            sensors, 
+            history, 
+            isLoading, 
+            error, 
+            refreshData: fetchData 
+        }}>
+            {children}
+        </DashboardContext.Provider>
+    );
+}
+
+export function useDashboard() {
+    const context = useContext(DashboardContext);
+    if (!context) {
+        throw new Error('useDashboard must be used within a DashboardProvider');
+    }
+    return context;
+}

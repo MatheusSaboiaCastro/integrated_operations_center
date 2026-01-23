@@ -15,6 +15,7 @@ import {
   Legend,
   Filler,        
 } from 'chart.js';
+import { DashboardProvider } from './contexts/dashboardContext';
 
 ChartJS.register(
   CategoryScale,
@@ -32,7 +33,9 @@ const root = ReactDOM.createRoot(
 );
 root.render(
   <React.StrictMode>
-    <App />
+    <DashboardProvider>
+      <App />
+    </DashboardProvider>
   </React.StrictMode>
 );
 
