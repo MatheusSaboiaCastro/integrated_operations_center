@@ -9,7 +9,8 @@
     --success: 142 76% 36%;       
     --error: 0 84% 60%;           
     --alert: 38 92% 50%;          
-    --neutral: 215 16% 47%;       
+    --neutral: 215 16% 47%;
+    --info: 240, 100%, 75%;    
     
     --text-badge: 210 40% 96%;    
     --text-primary: 222 47% 11%;  
@@ -22,7 +23,8 @@
     --success: 151 55% 41%;       
     --error: 0 91% 71%;           
     --alert: 41 96% 56%;          
-    --neutral: 215 25% 27%;       
+    --neutral: 215 25% 27%;
+    --info: 240, 100%, 75%;     
     
     --text-badge: 220 13% 18%;    
     --text-primary: 210 40% 96%;  

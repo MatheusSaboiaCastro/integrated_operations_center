@@ -47,10 +47,6 @@ export function DashboardProvider({ children }: DashboardProviderProps) {
             const sensorsData: Sensor[] = await sensorsRes.json();
             const historyData: History[] = await historyRes.json();
 
-            console.log('Fetched locations:', locationsData);
-            console.log('Fetched sensors:', sensorsData);
-            console.log('Fetched history:', historyData);
-
             setLocations(locationsData);
             setSensors(sensorsData);
             setHistory(historyData);

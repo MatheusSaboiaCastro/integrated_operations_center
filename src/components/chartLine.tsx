@@ -1,6 +1,9 @@
 import { Line } from 'react-chartjs-2';
+import { useColors } from '@/hooks/useColors';
+import { ChartData } from 'chart.js/dist/types/index';
 
-export const LineChart = () => {
+export const LineChart = ({data}:{data: ChartData<'line'>}) => {
+  const colors = useColors();
   const options = {
     responsive: true,
     plugins: {
@@ -9,41 +12,34 @@ export const LineChart = () => {
       },
       title: {
         display: true,
-        text: 'Crescimento Mensal',
+        text: 'Monitoramento de Temperatura últimos 7 dias',
+        color: colors.textPrimary,
+        font: {
+          size: 16,
+          weight: 'bold' as const
+        },
       },
     },
     scales: {
       y: {
-        beginAtZero: true, // Começa do 0 no eixo Y
+        beginAtZero: true,
         grid: {
-             color: '#E2E8F0', // Cor das linhas de grade (opcional)
+          color: colors.neutral,
+        },
+        ticks: {
+          color: colors.textSecondary
         }
       },
       x: {
         grid: {
-             display: false // Remove grade vertical para limpar o visual
+          display: false
+        },
+        ticks: {
+          color: colors.textSecondary
         }
       }
     },
   };
 
-  const data = {
-    labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul'],
-    datasets: [
-      {
-        label: 'Vendas',
-        data: [12, 19, 15, 25, 22, 30, 45],
-        borderColor: '#10B981', // Verde Emerald (Sistema Sucesso)
-        backgroundColor: 'rgba(16, 185, 129, 0.2)', // Verde com transparência para o fundo
-        tension: 0.4, // Curvatura da linha (0 = reta, 1 = muito curva)
-        fill: true, // Preenche a área abaixo da linha
-        pointRadius: 4, // Tamanho da bolinha
-        pointBackgroundColor: '#10B981',
-        pointBorderColor: '#fff',
-        pointBorderWidth: 2,
-      },
-    ],
-  };
-
   return <Line options={options} data={data} />;
-};
+};;

@@ -13,3 +13,20 @@ export function useSensors(locationId?: string) {
 
     return { sensorList, isLoading, error };
 }
+
+export function useSensorsMetrics(locationId?: string) {
+    const { sensors, isLoading, error } = useDashboard();
+
+    const metrics = useMemo(() => {
+        const filteredSensors = locationId
+            ? sensors.filter(sensor => sensor.locationId === locationId)
+            : sensors;
+        const total = filteredSensors.length;
+        const online = filteredSensors.filter(sensor => sensor.status === 'online').length;
+        const offline = filteredSensors.filter(sensor => sensor.status === 'offline').length;
+        const alert = filteredSensors.filter(sensor => sensor.status === 'alert').length;
+        return { total, online, offline, alert };
+    }, [sensors, locationId]);
+
+    return { metrics, isLoading, error };
+}

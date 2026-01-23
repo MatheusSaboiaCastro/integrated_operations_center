@@ -1,3 +1,4 @@
+import { info } from 'console';
 import { useEffect, useState } from 'react';
 
 const getVar = (variable: string) => {
@@ -15,6 +16,7 @@ export const useColors = () => {
         error: '',
         alert: '',
         neutral: '',
+        info: '',
         textPrimary: '',
         textSecondary: '',
         textBadge: '',
@@ -29,6 +31,7 @@ export const useColors = () => {
             error: getVar('--error'),
             alert: getVar('--alert'),
             neutral: getVar('--neutral'),
+            info: getVar('--info'),
             textPrimary: getVar('--text-primary'),
             textSecondary: getVar('--text-secondary'),
             textBadge: getVar('--text-badge'),
