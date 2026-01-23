@@ -29,8 +29,8 @@ export function TableSensors() {
   const getStatusBadge = (status: string ) => {
     switch (status) {
       case SensorStatus.Online: return <Badge className="bg-system-success text-system-text_badge" >Online</Badge>;
-      case SensorStatus.Offline: return <Badge className="bg-system-error text-system-text_badge">Offline</Badge>;
-      case SensorStatus.Alert: return <Badge className="bg-system-alert text-system-text_badge">Alerta</Badge>;
+      case SensorStatus.Offline: return <Badge className="bg-system-neutral text-system-text_badge">Offline</Badge>;
+      case SensorStatus.Alert: return <Badge className="bg-system-error text-system-text_badge">Alerta</Badge>;
       default: return <Badge variant="outline">Desconhecido</Badge>;
     }
   }
@@ -49,16 +49,16 @@ export function TableSensors() {
             </TableHeader>
             <TableBody>
                 {sensorList.map((sensor) => (
-                <TableRow key={sensor.id}>
-                    <TableCell className="font-medium">{sensor.description}</TableCell>
-                    <TableCell>{getLocationName(sensor.locationId)}</TableCell>
-                    <TableCell>{getStatusBadge(sensor.status)}</TableCell>
-                    <TableCell className="text-right">
-                      <Button className="bg-system-alert" onClick={() => console.log(`Edit sensor ${sensor.id}`)}>
-                        <Edit3Icon size={16}  />
-                      </Button>
-                    </TableCell>
-                </TableRow>
+                  <TableRow key={sensor.id}>
+                      <TableCell className="font-medium">{sensor.description}</TableCell>
+                      <TableCell>{getLocationName(sensor.locationId)}</TableCell>
+                      <TableCell>{getStatusBadge(sensor.status)}</TableCell>
+                      <TableCell className="text-right">
+                        <Button className="bg-system-alert" onClick={() => console.log(`Edit sensor ${sensor.id}`)}>
+                          <Edit3Icon size={16}  />
+                        </Button>
+                      </TableCell>
+                  </TableRow>
                 ))}
             </TableBody>
         </Table>
