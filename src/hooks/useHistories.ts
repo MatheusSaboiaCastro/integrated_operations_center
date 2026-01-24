@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useDashboard } from "@/contexts/dashboardContext";
 
-export function useHistories(locationId?: string) {
+export function useHistories() {
     const { history, isLoading, error } = useDashboard();
 
     const last7DaysAverage = useMemo(() => {        
@@ -45,7 +45,7 @@ export function useHistories(locationId?: string) {
         }
         
         return dailyAverages;
-    }, [history, locationId]);
+    }, [history]);
 
     return { last7DaysAverage, isLoading, error };
 }

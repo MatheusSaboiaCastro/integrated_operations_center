@@ -1,32 +1,25 @@
 import { useMemo } from "react";
 import { useDashboard } from "@/contexts/dashboardContext";
 
-export function useSensors(locationId?: string) {
+export function useSensors() {
     const { sensors, isLoading, error } = useDashboard();
     const sensorList = useMemo(() => {
-        if (locationId) {
-            return sensors.filter(sensor => sensor.locationId === locationId);
-        }else {
-            return sensors;
-        }
-    }, [sensors, locationId]);
+        return sensors;
+    }, [sensors]);
 
     return { sensorList, isLoading, error };
 }
 
-export function useSensorsMetrics(locationId?: string) {
+export function useSensorsMetrics() {
     const { sensors, isLoading, error } = useDashboard();
 
     const metrics = useMemo(() => {
-        const filteredSensors = locationId
-            ? sensors.filter(sensor => sensor.locationId === locationId)
-            : sensors;
-        const total = filteredSensors.length;
-        const online = filteredSensors.filter(sensor => sensor.status === 'online').length;
-        const offline = filteredSensors.filter(sensor => sensor.status === 'offline').length;
-        const alert = filteredSensors.filter(sensor => sensor.status === 'alert').length;
+        const total = sensors.length;
+        const online = sensors.filter(sensor => sensor.status === 'online').length;
+        const offline = sensors.filter(sensor => sensor.status === 'offline').length;
+        const alert = sensors.filter(sensor => sensor.status === 'alert').length;
         return { total, online, offline, alert };
-    }, [sensors, locationId]);
+    }, [sensors]);
 
     return { metrics, isLoading, error };
 }

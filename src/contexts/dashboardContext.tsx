@@ -4,7 +4,7 @@ import { Sensor } from '@/schemas/sensor.schema';
 import { Location } from '@/schemas/location.schema';
 import { History } from '@/schemas/history.schema';
 
-import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
+import React, { createContext, useContext, useState, ReactNode, useEffect, useMemo } from 'react';
 
 type DashboardProviderProps = {
     children: ReactNode;
@@ -17,6 +17,8 @@ type DashboardContextData = {
     isLoading: boolean;
     error: string | null;
     refreshData: () => Promise<void>;
+    selectedLocationId: string;
+    setSelectedLocationId: (locationId: string) => void;
 };
 
 
@@ -24,11 +26,28 @@ export const DashboardContext = createContext<DashboardContextData>({} as Dashbo
 
 export function DashboardProvider({ children }: DashboardProviderProps) {
     const [locations, setLocations] = useState<Location[]>([]);
-    const [sensors, setSensors] = useState<Sensor[]>([]);
-    const [history, setHistory] = useState<History[]>([]);
+    const [allSensors, setAllSensors] = useState<Sensor[]>([]);
+    const [allHistory, setAllHistory] = useState<History[]>([]);
+    const [selectedLocationId, setSelectedLocationId] = useState<string>('todos');
 
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [error, setError] = useState<string | null>(null);
+
+    // Filtrar sensors baseado no selectedLocationId
+    const sensors = useMemo(() => {
+        if (selectedLocationId === 'todos') {
+            return allSensors;
+        }
+        return allSensors.filter(sensor => sensor.locationId === selectedLocationId);
+    }, [allSensors, selectedLocationId]);
+
+    // Filtrar history baseado no selectedLocationId
+    const history = useMemo(() => {
+        if (selectedLocationId === 'todos') {
+            return allHistory;
+        }
+        return allHistory.filter(h => h.locationId === selectedLocationId);
+    }, [allHistory, selectedLocationId]);
 
     const fetchData = async () => {
         setIsLoading(true);
@@ -48,8 +67,8 @@ export function DashboardProvider({ children }: DashboardProviderProps) {
             const historyData: History[] = await historyRes.json();
 
             setLocations(locationsData);
-            setSensors(sensorsData);
-            setHistory(historyData);
+            setAllSensors(sensorsData);
+            setAllHistory(historyData);
 
         } catch (err) {
             setError('Failed to fetch data');
@@ -72,7 +91,9 @@ export function DashboardProvider({ children }: DashboardProviderProps) {
             history, 
             isLoading, 
             error, 
-            refreshData: fetchData 
+            refreshData: fetchData,
+            selectedLocationId,
+            setSelectedLocationId
         }}>
             {children}
         </DashboardContext.Provider>

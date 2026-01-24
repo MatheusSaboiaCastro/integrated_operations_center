@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useContext } from 'react';
 import Header from '@/components/header';
 import { LineChart } from '@/components/chartLine';
 import { ChartDonut } from '@/components/chartDonut';
@@ -8,9 +8,14 @@ import { useColors } from '@/hooks/useColors';
 import { ChartData } from 'chart.js/dist/types/index';
 import { useHistories } from '@/hooks/useHistories';
 import { CardMetrics } from '@/components/cardMetrics';
+import { CardSkeleton } from '@/components/cardSkeleton';
+import { ChartSkeleton } from '@/components/chartSkeleton';
+import { TableSkeleton } from '@/components/tableSkeleton';
+import { DashboardContext } from '@/contexts/dashboardContext';
 import { Thermometer, Cpu, AlertTriangle, LucideIcon } from "lucide-react";
 
 function App() {
+  const { isLoading } = useContext(DashboardContext);
   const { metrics } = useSensorsMetrics();
   const { last7DaysAverage } = useHistories();
   const colors = useColors();
@@ -65,24 +70,48 @@ function App() {
 
   return (
     <div className="min-h-screen w-full flex justify-center bg-gray-50">
-      <div className="max-w-[1920px] max-h-[1080px] w-full h-screen p-4 md:p-8 flex flex-col gap-8">
+      <div className="max-w-[1920px] w-full h-full pb-2 px-4 md:px-8 flex flex-col gap-8">
         <Header />
-        <main className='grid grid-cols-1 xl:grid-cols-2 gap-6 flex-1 items-start mt-20'>
-          <div className="flex flex-col gap-6 w-full">
-            <div className='flex flex-col sm:flex-row gap-4 sm:gap-6 w-full'>
-              <div className="flex-1"><CardMetrics title="Total de Sensores" value={metrics.online} unit="" backgroundColor={colors.info} icon={Thermometer}></CardMetrics></div>
-              <div className="flex-1"><CardMetrics title="Média de Temp" value={averageTemp} unit="°C" backgroundColor={'rgb(75, 192, 192)'} icon={Cpu}></CardMetrics></div>
-              <div className="flex-1"><CardMetrics title="Alertas" value={metrics.alert} unit="" backgroundColor={colors.error} icon={AlertTriangle}></CardMetrics></div>
+        <main className='flex flex-col gap-6 w-full'>
+          <div className="grid grid-cols-1 lg:grid-cols-6 gap-6 items-stretch">
+            <div className="lg:col-span-1 flex flex-col gap-3 lg:h-[500px]">
+              {isLoading ? (
+                <>
+                  <div className="h-[110px] lg:flex-1 lg:min-h-[120px]">
+                    <CardSkeleton />
+                  </div>
+                  <div className="h-[110px] lg:flex-1 lg:min-h-[120px]">
+                    <CardSkeleton />
+                  </div>
+                  <div className="h-[110px] lg:flex-1 lg:min-h-[120px]">
+                    <CardSkeleton />
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="h-[110px] lg:flex-1 lg:min-h-[120px]">
+                    <CardMetrics title="Total de Sensores" value={metrics.online} unit="" backgroundColor={colors.info} icon={Thermometer} />
+                  </div>
+                  <div className="h-[110px] lg:flex-1 lg:min-h-[120px]">
+                    <CardMetrics title="Média de Temp" value={averageTemp} unit="°C" backgroundColor={'rgb(75, 192, 192)'} icon={Cpu} />
+                  </div>
+                  <div className="h-[110px] lg:flex-1 lg:min-h-[120px]">
+                    <CardMetrics title="Alertas" value={metrics.alert} unit="" backgroundColor={colors.error} icon={AlertTriangle} />
+                  </div>
+                </>
+              )}
             </div>
-            <div className='bg-white p-6 rounded-lg shadow-sm border border-gray-100 h-[500px] flex items-center justify-center'>
-              <LineChart data={chartLineData} />
+            <div className='lg:col-span-3 bg-white p-4 sm:p-6 rounded-lg shadow-sm border border-gray-100 h-[400px] lg:h-[500px] flex items-center justify-center'>
+              {isLoading ? <ChartSkeleton /> : <LineChart data={chartLineData} />}
             </div>
-            <div className='bg-white p-6 rounded-lg shadow-sm border border-gray-100 h-[500px] flex items-center justify-center'>
-              <ChartDonut data={dataDonut} /> 
+            <div className='lg:col-span-2 bg-white p-4 sm:p-6 rounded-lg shadow-sm border border-gray-100 h-[400px] lg:h-[500px] flex items-center justify-center'>
+              {isLoading ? <ChartSkeleton /> : <ChartDonut data={dataDonut} />}
             </div>
           </div>
-          <div className="w-full lg:h-full bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden p-4">
-            <TableSensors />
+          <div className="w-full bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
+            <div className="max-h-[400px] overflow-y-auto p-4">
+              {isLoading ? <TableSkeleton /> : <TableSensors />}
+            </div>
           </div>
         </main>        
       </div>

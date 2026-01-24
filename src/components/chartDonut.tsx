@@ -5,6 +5,16 @@ import { ChartData } from 'chart.js';
 
 export const ChartDonut = ({ data }: { data: ChartData<'doughnut'> }) => {
   const colors = useColors();
+  
+  const getFontSize = () => {
+    const width = window.innerWidth;
+    if (width < 640) return { title: 12, legend: 10, tooltip: 10 }; 
+    if (width < 1024) return { title: 16, legend: 12, tooltip: 14 };
+    return { title: 20, legend: 16, tooltip: 20 };
+  };
+
+  const fontSize = getFontSize();
+  
   const options = {
     responsive: true,
     maintainAspectRatio: false, 
@@ -16,7 +26,7 @@ export const ChartDonut = ({ data }: { data: ChartData<'doughnut'> }) => {
           usePointStyle: true,
           padding: 20,
           font: {
-              size: 12
+              size: fontSize.legend
           }
         }
       },
@@ -27,7 +37,7 @@ export const ChartDonut = ({ data }: { data: ChartData<'doughnut'> }) => {
           bottom: 20
         },
         font: {
-          size: 16,
+          size: fontSize.title,
           weight: 'bold' as const
         },
         color: colors.textPrimary
@@ -41,6 +51,12 @@ export const ChartDonut = ({ data }: { data: ChartData<'doughnut'> }) => {
         padding: 12,
         boxPadding: 6,
         usePointStyle: true,
+        titleFont: {
+          size: fontSize.tooltip
+        },
+        bodyFont: {
+          size: fontSize.tooltip
+        }
       }
     },
   };
