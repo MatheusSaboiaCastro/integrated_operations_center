@@ -21,7 +21,7 @@ export const ChartDonut = ({ data }: { data: ChartData<'doughnut'> }) => {
     cutout: '50%',    
     plugins: {
       legend: {
-        position: 'bottom' as const,
+        position: 'top' as const,
         labels: {
           color: colors.textPrimary,
           usePointStyle: true,

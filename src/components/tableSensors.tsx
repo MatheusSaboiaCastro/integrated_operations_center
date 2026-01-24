@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   Table,
   TableBody,
@@ -15,11 +16,15 @@ import {
   Edit3Icon,
 } from "lucide-react"
 import { Badge } from "@/components/ui/badge";
-import { SensorStatus } from "@/schemas/sensor.schema";
+import { Sensor, SensorStatus } from "@/schemas/sensor.schema";
+import { ModalEditSensors } from "./modalEditSensors";
+import { CardSensors } from "./cardSensors";
 
 export function TableSensors() {
   const { sensorList } = useSensors();
   const { locationList } = useLocations();
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedSensor, setSelectedSensor] = useState<Sensor | null>(null);
 
   const getLocationName = (locationId: string) => {
     const location = locationList.find(loc => loc.id === locationId);
@@ -35,9 +40,31 @@ export function TableSensors() {
     }
   }
 
+  const handleEditClick = (sensor: Sensor) => {
+    setSelectedSensor(sensor);
+    setIsModalOpen(true);
+  }
+
+  const handleSaveSensor = (sensor: Sensor) => {
+    console.log('Sensor salvo:', sensor);
+  }
+
 
   return (
-    <div className="w-full overflow-x-auto rounded-md border-system-neutral/20 border shadow-sm bg-system-surface">
+    <>
+      <div className="md:hidden space-y-3">
+        {sensorList.map((sensor) => (
+          <CardSensors
+            key={sensor.id}
+            sensor={sensor}
+            badgeStatus={getStatusBadge(sensor.status)}
+            locationName={getLocationName(sensor.locationId)}
+            onEdit={handleEditClick}
+          />
+        ))}
+      </div>
+
+      <div className="hidden md:block w-full overflow-x-auto rounded-md border-system-neutral/20 border shadow-sm bg-system-surface">
         <Table className="min-w-full text-sm">
             <TableHeader>
                 <TableRow>
@@ -54,14 +81,22 @@ export function TableSensors() {
                       <TableCell>{getLocationName(sensor.locationId)}</TableCell>
                       <TableCell>{getStatusBadge(sensor.status)}</TableCell>
                       <TableCell className="text-right">
-                        <Button className="bg-system-alert" onClick={() => console.log(`Edit sensor ${sensor.id}`)}>
-                          <Edit3Icon size={16}  />
+                        <Button className="bg-system-alert" onClick={() => handleEditClick(sensor)}>
+                          <Edit3Icon size={16} />
                         </Button>
                       </TableCell>
                   </TableRow>
                 ))}
             </TableBody>
         </Table>
-    </div>
+      </div>
+
+      <ModalEditSensors
+        open={isModalOpen}
+        onOpenChange={setIsModalOpen}
+        sensor={selectedSensor}
+        onSave={handleSaveSensor}
+      />
+    </>
   )
 }

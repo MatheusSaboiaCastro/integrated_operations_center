@@ -35,6 +35,13 @@ function App() {
     ],
   };
 
+  const getColorByTemperature = (temp: number): string => {
+    if (temp < 20) return 'rgba(79, 158, 234, 1)'; // Azul - frio
+    if (temp < 24) return 'rgba(45, 183, 164, 1)'; // Verde - ideal
+    if (temp < 28) return 'rgba(255, 193, 7, 1)';  // Amarelo - morno
+    return 'rgba(227, 108, 57, 1)';                // Vermelho - quente
+  };
+
   const chartLineData: ChartData<'line'> = {
     labels: last7DaysAverage.map(item => {
       const date = new Date(item.date);
@@ -59,8 +66,8 @@ function App() {
         borderWidth: 3,
         tension: 0.4,
         fill: true,
-        pointBorderColor: colors.chartLine,
-        pointBackgroundColor: colors.surface,
+        pointBorderColor: last7DaysAverage.map(item => getColorByTemperature(item.average)),
+        pointBackgroundColor: last7DaysAverage.map(item => getColorByTemperature(item.average)),
         pointBorderWidth: 2,
         pointRadius: 6,
         pointHoverRadius: 8,
@@ -112,7 +119,7 @@ function App() {
                 </>
               )}
             </div>
-            <div className='lg:col-span-3 bg-system-surface p-4 sm:p-6 rounded-lg shadow-sm border border-system-neutral/20 h-[400px] lg:h-[500px] flex items-center justify-center'>
+            <div className='lg:col-span-3 bg-system-surface p-3 sm:p-6 rounded-lg shadow-sm border border-system-neutral/20 h-[450px] sm:h-[480px] lg:h-[500px] flex items-center justify-center'>
               {isLoading ? <ChartSkeleton /> : <LineChart data={chartLineData} />}
             </div>
             <div className='lg:col-span-2 bg-system-surface p-4 sm:p-6 rounded-lg shadow-sm border border-system-neutral/20 h-[400px] lg:h-[500px] flex items-center justify-center'>

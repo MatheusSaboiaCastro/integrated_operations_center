@@ -17,10 +17,12 @@
     --text-badge: 0 0% 100%;
     --text-primary: 222 47% 11%;
     --text-secondary: 215 25% 45%;
+
+    scrollbar-width: thin;
+    scrollbar-color: hsl(215 20% 65%) hsl(210 40% 98%);
   }
 
   .dark {
-    
     --background: 222 47% 11%;
     --surface: 222 35% 20%;
     --success: 150 75% 58%;
@@ -28,12 +30,14 @@
     --alert: 32 95% 60%; 
     --info: 215 90% 70%; 
 
-    --neutral: 215 25% 40%; 
+    --neutral: 215 20% 55%; 
     --chart-line: 174 85% 65%; 
     
     --text-badge: 222 47% 11%; 
     --text-primary: 210 40% 98%; 
-    --text-secondary: 215 20% 75%; 
+    --text-secondary: 215 20% 75%;
+
+    scrollbar-color: hsl(215 20% 55%) hsl(222 47% 11%);
   }
 
   body {
@@ -41,15 +45,35 @@
     color: hsl(var(--text-primary));
     transition: background-color 0.3s ease, color 0.3s ease;
   }
-}
 
-.temperature-gradient {
-  background: var(--alert); 
-  
-  background: linear-gradient(
-    to top, 
-    hsla(var(--info), 0.8) 0%,
-    hsla(var(--chart-line), 1) 50%, 
-    hsla(var(--alert), 1) 100%   
-  );
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(210 40% 98%);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(215 20% 65%);
+    border-radius: 6px;
+    border: 2px solid hsl(210 40% 98%);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(215 25% 45%);
+  }
+
+  .dark::-webkit-scrollbar-track {
+    background: hsl(222 47% 11%);
+  }
+
+  .dark::-webkit-scrollbar-thumb {
+    background: hsl(215 20% 55%);
+    border: 2px solid hsl(222 47% 11%);
+  }
+
+  .dark::-webkit-scrollbar-thumb:hover {
+    background: hsl(215 20% 65%);
+  }
 }
