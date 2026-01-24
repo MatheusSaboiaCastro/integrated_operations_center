@@ -2,12 +2,12 @@ import { useMemo } from "react";
 import { useDashboard } from "@/contexts/dashboardContext";
 
 export function useSensors() {
-    const { sensors, isLoading, error } = useDashboard();
+    const { sensors, isLoading, error, updateSensor } = useDashboard();
     const sensorList = useMemo(() => {
         return sensors;
     }, [sensors]);
 
-    return { sensorList, isLoading, error };
+    return { sensorList, isLoading, error, updateSensor };
 }
 
 export function useSensorsMetrics() {

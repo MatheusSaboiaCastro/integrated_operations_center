@@ -1,8 +1,8 @@
 'use client';
 
-import { Sensor } from '@/schemas/sensor.schema';
-import { Location } from '@/schemas/location.schema';
-import { History } from '@/schemas/history.schema';
+import { Sensor } from '@/types/sensor';
+import { Location } from '@/types/location';
+import { History } from '@/types/history';
 import { sensorService } from '@/services/sensorService';
 import { locationService } from '@/services/locationService';
 import { historyService } from '@/services/historyService';
@@ -22,6 +22,7 @@ type DashboardContextData = {
     refreshData: () => Promise<void>;
     selectedLocationId: string;
     setSelectedLocationId: (locationId: string) => void;
+    updateSensor: (id: string, data: Sensor) => Promise<void>;
 };
 
 
@@ -36,7 +37,6 @@ export function DashboardProvider({ children }: DashboardProviderProps) {
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [error, setError] = useState<string | null>(null);
 
-    // Filtrar sensors baseado no selectedLocationId
     const sensors = useMemo(() => {
         if (selectedLocationId === 'todos') {
             return allSensors;
@@ -44,7 +44,6 @@ export function DashboardProvider({ children }: DashboardProviderProps) {
         return allSensors.filter(sensor => sensor.locationId === selectedLocationId);
     }, [allSensors, selectedLocationId]);
 
-    // Filtrar history baseado no selectedLocationId
     const history = useMemo(() => {
         if (selectedLocationId === 'todos') {
             return allHistory;
@@ -68,17 +67,23 @@ export function DashboardProvider({ children }: DashboardProviderProps) {
 
         } catch (err) {
             setError('Failed to fetch data');
-            console.error('Error fetching data:', err);
         } finally {
-            setTimeout(() => {
-                setIsLoading(false);
-            }, 2000);             
+            setIsLoading(false);   
+        }
+    };
+
+    const updateSensor = async (id: string, data: Sensor) => {
+        try {
+            const updatedSensor = await sensorService.update(id, data);
+            setAllSensors(prev => prev.map(s => s.id === id ? updatedSensor : s));
+        } catch (err) {
+            setError('Failed to update sensor');
+            throw err;
         }
     };
 
     useEffect(() => {
         fetchData();
-        console.log("DashboardProvider mounted and data fetch initiated")
     }, []);
 
     return(
@@ -90,7 +95,8 @@ export function DashboardProvider({ children }: DashboardProviderProps) {
             error, 
             refreshData: fetchData,
             selectedLocationId,
-            setSelectedLocationId
+            setSelectedLocationId,
+            updateSensor
         }}>
             {children}
         </DashboardContext.Provider>

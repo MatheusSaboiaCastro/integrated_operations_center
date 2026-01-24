@@ -1,16 +1,16 @@
 import React, { useEffect, useState, useContext } from 'react';
-import Header from '@/components/header';
-import { LineChart } from '@/components/chartLine';
-import { ChartDonut } from '@/components/chartDonut';
-import { TableSensors } from '@/components/tableSensors';
+import Header from '@/components/header/header';
+import { LineChart } from '@/components/charts/chartLine';
+import { ChartDonut } from '@/components/charts/chartDonut';
+import { TableSensors } from '@/components/table/tableSensors';
 import { useSensorsMetrics } from '@/hooks/useSensors';
 import { useColors } from '@/hooks/useColors';
 import { ChartData } from 'chart.js/dist/types/index';
 import { useHistories } from '@/hooks/useHistories';
-import { CardMetrics } from '@/components/cardMetrics';
-import { CardSkeleton } from '@/components/cardSkeleton';
-import { ChartSkeleton } from '@/components/chartSkeleton';
-import { TableSkeleton } from '@/components/tableSkeleton';
+import { CardMetrics } from '@/components/cards/cardMetrics';
+import { CardSkeleton } from '@/components/cards/cardSkeleton';
+import { ChartSkeleton } from '@/components/charts/chartSkeleton';
+import { TableSkeleton } from '@/components/table/tableSkeleton';
 import { DashboardContext } from '@/contexts/dashboardContext';
 import { Thermometer, Cpu, AlertTriangle, LucideIcon } from "lucide-react";
 

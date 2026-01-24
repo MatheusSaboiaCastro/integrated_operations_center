@@ -16,12 +16,12 @@ import {
   Edit3Icon,
 } from "lucide-react"
 import { Badge } from "@/components/ui/badge";
-import { Sensor, SensorStatus } from "@/schemas/sensor.schema";
-import { ModalEditSensors } from "./modalEditSensors";
-import { CardSensors } from "./cardSensors";
+import { Sensor, SensorStatus } from "@/types/sensor";
+import { ModalEditSensors } from "../modal/modalEditSensors";
+import { CardSensors } from "../cards/cardSensors";
 
 export function TableSensors() {
-  const { sensorList } = useSensors();
+  const { sensorList, updateSensor } = useSensors();
   const { locationList } = useLocations();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedSensor, setSelectedSensor] = useState<Sensor | null>(null);
@@ -45,8 +45,12 @@ export function TableSensors() {
     setIsModalOpen(true);
   }
 
-  const handleSaveSensor = (sensor: Sensor) => {
-    console.log('Sensor salvo:', sensor);
+  const handleSaveSensor = async (sensor: Sensor) => {
+    try {
+      await updateSensor(sensor.id, sensor);
+    } catch (error) {
+      console.error('Erro ao salvar sensor:', error);
+    }
   }
 
 

@@ -1,7 +1,7 @@
 import { api } from "@/services/api";
-import { Sensor } from "@/schemas/sensor.schema";
+import { Sensor } from "@/types/sensor";
 
 export const sensorService = {
   getAll: () => api.get<Sensor[]>('/sensors'),
-  update: (id: string, data: Sensor) => api.put<Sensor>(`/sensor/${id}`, data),
+  update: (id: string, data: Sensor) => api.put<Sensor>(`/sensors/${id}`, data),
 };

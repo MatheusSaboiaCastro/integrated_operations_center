@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Sensor, SensorType, SensorStatus } from "@/schemas/sensor.schema";
+import { Sensor, SensorType, SensorStatus } from "@/types/sensor";
 import {
     Dialog,
     DialogContent,

@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button";
 import { Edit3Icon, MapPinIcon } from "lucide-react"
-import { Sensor } from "@/schemas/sensor.schema";
+import { Sensor } from "@/types/sensor";
 import { JSX } from "react";
 
 interface CardSensorsProps {

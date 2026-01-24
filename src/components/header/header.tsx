@@ -1,6 +1,6 @@
 'use client';
 
-import { SelectFilter } from "./selectFilter";
+import { SelectFilter } from "@/components/select/selectFilter";
 import { useDashboard } from "@/contexts/dashboardContext";
 import { useTheme } from "@/contexts/themeContext";
 import { Moon, Sun } from "lucide-react";
