@@ -2,6 +2,7 @@ const { text } = require('stream/consumers');
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  darkMode: 'class',
   content: ["./src/**/*.{html,js,tsx,ts}"],
   theme: {
     extend: {
@@ -13,6 +14,7 @@ module.exports = {
           error: "hsl(var(--error))",
           alert: "hsl(var(--alert))",
           neutral: "hsl(var(--neutral))",
+          info: "hsl(var(--info))",
           text: {
             badge: "hsl(var(--text-badge))",
             primary: "hsl(var(--text-primary))",

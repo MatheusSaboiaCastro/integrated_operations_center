@@ -20,6 +20,7 @@ export const LineChart = ({data}:{data: ChartData<'line'>}) => {
       legend: {
         position: 'top' as const,
         labels: {
+          color: colors.textPrimary,
           font: {
             size: fontSize.legend
           }
@@ -27,7 +28,7 @@ export const LineChart = ({data}:{data: ChartData<'line'>}) => {
       },
       title: {
         display: true,
-        text: 'Monitoramento de Temperatura últimos 7 dias',
+        text: 'Monitoramento de Temperatura últimos 7 dias | Zona Ideal: 20-24°C',
         color: colors.textPrimary,
         font: {
           size: fontSize.title,
@@ -48,12 +49,26 @@ export const LineChart = ({data}:{data: ChartData<'line'>}) => {
         },
         bodyFont: {
           size: fontSize.tooltip
+        },
+        callbacks: {
+          afterBody: (context: any) => {
+            const temp = context[0].parsed.y;
+            if (temp >= 20 && temp <= 24) {
+              return ['', '✓ Zona de Conforto'];
+            } else if (temp < 20) {
+              return ['', '⚠ Abaixo do ideal'];
+            } else {
+              return ['', '⚠ Acima do ideal'];
+            }
+          }
         }
       }
     },
     scales: {
       y: {
-        beginAtZero: true,
+        beginAtZero: false,
+        min: 10,
+        max: 30,
         grid: {
           color: colors.neutral,
         },
@@ -61,7 +76,8 @@ export const LineChart = ({data}:{data: ChartData<'line'>}) => {
           color: colors.textSecondary,
           font: {
             size: fontSize.ticks
-          }
+          },
+          stepSize: 2
         }
       },
       x: {

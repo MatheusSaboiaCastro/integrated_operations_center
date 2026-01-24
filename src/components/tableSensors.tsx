@@ -18,8 +18,8 @@ import { Badge } from "@/components/ui/badge";
 import { SensorStatus } from "@/schemas/sensor.schema";
 
 export function TableSensors() {
-  const { sensorList, isLoading, error } = useSensors();
-  const { locationList, isLoading: isLoadingLocations, error: errorLocations } = useLocations();
+  const { sensorList } = useSensors();
+  const { locationList } = useLocations();
 
   const getLocationName = (locationId: string) => {
     const location = locationList.find(loc => loc.id === locationId);
@@ -28,16 +28,16 @@ export function TableSensors() {
 
   const getStatusBadge = (status: string ) => {
     switch (status) {
-      case SensorStatus.Online: return <Badge className="bg-system-success text-system-text_badge" >Online</Badge>;
-      case SensorStatus.Offline: return <Badge className="bg-system-neutral text-system-text_badge">Offline</Badge>;
-      case SensorStatus.Alert: return <Badge className="bg-system-error text-system-text_badge">Alerta</Badge>;
+      case SensorStatus.Online: return <Badge className="bg-system-success text-system-text-badge" >Online</Badge>;
+      case SensorStatus.Offline: return <Badge className="bg-system-neutral text-system-text-badge">Offline</Badge>;
+      case SensorStatus.Alert: return <Badge className="bg-system-error text-system-text-badge">Alerta</Badge>;
       default: return <Badge variant="outline">Desconhecido</Badge>;
     }
   }
 
 
   return (
-    <div className="w-full overflow-x-auto rounded-md border shadow-sm">
+    <div className="w-full overflow-x-auto rounded-md border-system-neutral/20 border shadow-sm bg-system-surface">
         <Table className="min-w-full text-sm">
             <TableHeader>
                 <TableRow>

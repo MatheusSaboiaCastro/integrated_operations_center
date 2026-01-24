@@ -17,6 +17,7 @@ import {
   Filler,        
 } from 'chart.js';
 import { DashboardProvider } from './contexts/dashboardContext';
+import { ThemeProvider } from './contexts/themeContext';
 
 ChartJS.register(
   CategoryScale,
@@ -35,9 +36,11 @@ const root = ReactDOM.createRoot(
 );
 root.render(
   <React.StrictMode>
-    <DashboardProvider>
-      <App />
-    </DashboardProvider>
+    <ThemeProvider>
+      <DashboardProvider>
+        <App />
+      </DashboardProvider>
+    </ThemeProvider>
   </React.StrictMode>
 );
 

@@ -23,6 +23,7 @@ export const ChartDonut = ({ data }: { data: ChartData<'doughnut'> }) => {
       legend: {
         position: 'bottom' as const,
         labels: {
+          color: colors.textPrimary,
           usePointStyle: true,
           padding: 20,
           font: {

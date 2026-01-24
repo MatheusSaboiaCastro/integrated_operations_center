@@ -44,12 +44,23 @@ function App() {
       {
         label: 'Temperatura Média (°C)',
         data: last7DaysAverage.map(item => item.average),
-        borderColor: 'rgb(75, 192, 192)',
-        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+        borderColor: colors.chartLine,
+        backgroundColor: (context: any) => {
+          const chart = context.chart;
+          const {ctx, chartArea} = chart;
+          if (!chartArea) return 'rgba(75, 192, 192, 0.2)';
+          
+          const gradient = ctx.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
+          gradient.addColorStop(0, 'rgba(79, 158, 234, 0.3)');
+          gradient.addColorStop(0.5, 'rgba(45, 183, 164, 0.5)');
+          gradient.addColorStop(1, 'rgba(227, 108, 57, 0.6)');
+          return gradient;
+        },
         borderWidth: 3,
         tension: 0.4,
         fill: true,
-        pointBorderColor: 'rgb(75, 192, 192)',
+        pointBorderColor: colors.chartLine,
+        pointBackgroundColor: colors.surface,
         pointBorderWidth: 2,
         pointRadius: 6,
         pointHoverRadius: 8,
@@ -69,7 +80,7 @@ function App() {
 
 
   return (
-    <div className="min-h-screen w-full flex justify-center bg-gray-50">
+    <div className="min-h-screen w-full flex justify-center bg-system-background">
       <div className="max-w-[1920px] w-full h-full pb-2 px-4 md:px-8 flex flex-col gap-8">
         <Header />
         <main className='flex flex-col gap-6 w-full'>
@@ -93,7 +104,7 @@ function App() {
                     <CardMetrics title="Total de Sensores" value={metrics.online} unit="" backgroundColor={colors.info} icon={Thermometer} />
                   </div>
                   <div className="h-[110px] lg:flex-1 lg:min-h-[120px]">
-                    <CardMetrics title="Média de Temp" value={averageTemp} unit="°C" backgroundColor={'rgb(75, 192, 192)'} icon={Cpu} />
+                    <CardMetrics title="Média de Temp" value={averageTemp} unit="°C" backgroundColor={colors.chartLine} icon={Cpu} />
                   </div>
                   <div className="h-[110px] lg:flex-1 lg:min-h-[120px]">
                     <CardMetrics title="Alertas" value={metrics.alert} unit="" backgroundColor={colors.error} icon={AlertTriangle} />
@@ -101,14 +112,14 @@ function App() {
                 </>
               )}
             </div>
-            <div className='lg:col-span-3 bg-white p-4 sm:p-6 rounded-lg shadow-sm border border-gray-100 h-[400px] lg:h-[500px] flex items-center justify-center'>
+            <div className='lg:col-span-3 bg-system-surface p-4 sm:p-6 rounded-lg shadow-sm border border-system-neutral/20 h-[400px] lg:h-[500px] flex items-center justify-center'>
               {isLoading ? <ChartSkeleton /> : <LineChart data={chartLineData} />}
             </div>
-            <div className='lg:col-span-2 bg-white p-4 sm:p-6 rounded-lg shadow-sm border border-gray-100 h-[400px] lg:h-[500px] flex items-center justify-center'>
+            <div className='lg:col-span-2 bg-system-surface p-4 sm:p-6 rounded-lg shadow-sm border border-system-neutral/20 h-[400px] lg:h-[500px] flex items-center justify-center'>
               {isLoading ? <ChartSkeleton /> : <ChartDonut data={dataDonut} />}
             </div>
           </div>
-          <div className="w-full bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
+          <div className="w-full bg-system-surface rounded-lg shadow-sm border border-system-neutral/20 overflow-hidden">
             <div className="max-h-[400px] overflow-y-auto p-4">
               {isLoading ? <TableSkeleton /> : <TableSensors />}
             </div>
