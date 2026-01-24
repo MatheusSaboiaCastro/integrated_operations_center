@@ -5,44 +5,41 @@ export function useHistories() {
     const { history, isLoading, error } = useDashboard();
 
     const last7DaysAverage = useMemo(() => {        
-        const today = new Date('2026-01-23T23:59:59');
-        const sevenDaysAgo = new Date('2026-01-17T00:00:00');
-
-        const last7DaysData = history.filter(h => {
-            const historyDate = new Date(h.timestamp);
-            const isInRange = historyDate >= sevenDaysAgo && historyDate <= today;
-            return isInRange;
-        });
-
         const valuesByDay: { [key: string]: number[] } = {};
-        
-        last7DaysData.forEach(h => {
-            const date = new Date(h.timestamp);
-            const dayKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+                
+        history.forEach(h => {
+            const timestamp = typeof h.timestamp === 'string' ? h.timestamp : h.timestamp.toISOString();
+            const dayKey = timestamp.split('T')[0];
             
             if (!valuesByDay[dayKey]) {
                 valuesByDay[dayKey] = [];
             }
             valuesByDay[dayKey].push(h.value);
         });
-
-        const dailyAverages = [];
-        for (let i = 6; i >= 0; i--) {
-            const currentDay = new Date('2026-01-23');
-            currentDay.setDate(23 - i);
-            const dayKey = `${currentDay.getFullYear()}-${String(currentDay.getMonth() + 1).padStart(2, '0')}-${String(currentDay.getDate()).padStart(2, '0')}`;
-            
+        
+        const dailyAverages: { date: string; average: number }[] = [];
+        const dates = [
+            '2026-01-17',
+            '2026-01-18',
+            '2026-01-19',
+            '2026-01-20',
+            '2026-01-21',
+            '2026-01-22',
+            '2026-01-23'
+        ];
+        
+        dates.forEach(dayKey => {
             let average = 0;
             if (valuesByDay[dayKey] && valuesByDay[dayKey].length > 0) {
                 const sum = valuesByDay[dayKey].reduce((acc, val) => acc + val, 0);
-                average = sum / valuesByDay[dayKey].length;
+                average = Number((sum / valuesByDay[dayKey].length).toFixed(2));
             }
             
             dailyAverages.push({
                 date: dayKey,
                 average: average,
             });
-        }
+        });
         
         return dailyAverages;
     }, [history]);
