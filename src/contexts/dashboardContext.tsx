@@ -3,8 +3,11 @@
 import { Sensor } from '@/schemas/sensor.schema';
 import { Location } from '@/schemas/location.schema';
 import { History } from '@/schemas/history.schema';
+import { sensorService } from '@/services/sensorService';
+import { locationService } from '@/services/locationService';
+import { historyService } from '@/services/historyService';
 
-import React, { createContext, useContext, useState, ReactNode, useEffect, useMemo } from 'react';
+import { createContext, useContext, useState, ReactNode, useEffect, useMemo } from 'react';
 
 type DashboardProviderProps = {
     children: ReactNode;
@@ -53,18 +56,11 @@ export function DashboardProvider({ children }: DashboardProviderProps) {
         setIsLoading(true);
         setError(null);
         try {
-            const [locationsRes, sensorsRes, historyRes] = await Promise.all([
-                fetch('http://localhost:3001/locations'),
-                fetch('http://localhost:3001/sensors'),
-                fetch('http://localhost:3001/history'),
+            const [locationsData, sensorsData, historyData] = await Promise.all([
+                locationService.getAll(),
+                sensorService.getAll(),
+                historyService.getAll(),
             ]);
-
-            if (!locationsRes.ok || !sensorsRes.ok || !historyRes.ok) {
-                throw new Error('Network response was not ok');
-            }
-            const locationsData: Location[] = await locationsRes.json();
-            const sensorsData: Sensor[] = await sensorsRes.json();
-            const historyData: History[] = await historyRes.json();
 
             setLocations(locationsData);
             setAllSensors(sensorsData);
@@ -72,7 +68,8 @@ export function DashboardProvider({ children }: DashboardProviderProps) {
 
         } catch (err) {
             setError('Failed to fetch data');
-        }finally {
+            console.error('Error fetching data:', err);
+        } finally {
             setTimeout(() => {
                 setIsLoading(false);
             }, 2000);             

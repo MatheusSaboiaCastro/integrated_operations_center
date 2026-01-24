@@ -108,10 +108,10 @@ function App() {
               ) : (
                 <>
                   <div className="h-[110px] lg:flex-1 lg:min-h-[120px]">
-                    <CardMetrics title="Total de Sensores" value={metrics.online} unit="" backgroundColor={colors.info} icon={Thermometer} />
+                    <CardMetrics title="Total de Sensores" value={metrics.online} unit="" backgroundColor={colors.info} icon={Cpu} />
                   </div>
                   <div className="h-[110px] lg:flex-1 lg:min-h-[120px]">
-                    <CardMetrics title="Média de Temp" value={averageTemp} unit="°C" backgroundColor={colors.chartLine} icon={Cpu} />
+                    <CardMetrics title="Média de Temp" value={averageTemp} unit="°C" backgroundColor={colors.chartLine} icon={Thermometer} />
                   </div>
                   <div className="h-[110px] lg:flex-1 lg:min-h-[120px]">
                     <CardMetrics title="Alertas" value={metrics.alert} unit="" backgroundColor={colors.error} icon={AlertTriangle} />
