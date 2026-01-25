@@ -147,6 +147,17 @@ export const ModalEditSensors = ({ open, onOpenChange, sensor, onSave }: ModalEd
 
                 <div className="grid gap-3 md:gap-4 py-2 md:py-4">
                     <div className="grid gap-1.5 md:gap-2">
+                        <Label htmlFor="description" className="text-system-text-primary text-sm md:text-base">Nome</Label>
+                        <Input
+                            id="description"
+                            value={formData.description || ""}
+                            onChange={(e) => handleInputChange("description", e.target.value)}
+                            placeholder="Nome opcional do sensor"
+                            className="bg-system-surface text-system-text-primary border-system-neutral/20 h-9 md:h-10 text-sm md:text-base"
+                        />
+                    </div>
+                    
+                    <div className="grid gap-1.5 md:gap-2">
                         <Label htmlFor="type" className="text-system-text-primary text-sm md:text-base">
                             Tipo <span className="text-system-error">*</span>
                         </Label>
@@ -261,18 +272,7 @@ export const ModalEditSensors = ({ open, onOpenChange, sensor, onSave }: ModalEd
                         {errors.installedDate && (
                             <span className="text-xs text-system-error">{errors.installedDate}</span>
                         )}
-                    </div>
-
-                    <div className="grid gap-1.5 md:gap-2">
-                        <Label htmlFor="description" className="text-system-text-primary text-sm md:text-base">Descrição</Label>
-                        <Input
-                            id="description"
-                            value={formData.description || ""}
-                            onChange={(e) => handleInputChange("description", e.target.value)}
-                            placeholder="Descrição opcional do sensor"
-                            className="bg-system-surface text-system-text-primary border-system-neutral/20 h-9 md:h-10 text-sm md:text-base"
-                        />
-                    </div>
+                    </div>                    
                 </div>
 
                 {showSuccessAlert && (
