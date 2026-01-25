@@ -1,4 +1,3 @@
-import { info } from 'console';
 import { useEffect, useState } from 'react';
 
 const getVar = (variable: string) => {

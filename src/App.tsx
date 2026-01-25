@@ -12,7 +12,7 @@ import { CardSkeleton } from '@/components/cards/cardSkeleton';
 import { ChartSkeleton } from '@/components/charts/chartSkeleton';
 import { TableSkeleton } from '@/components/table/tableSkeleton';
 import { DashboardContext } from '@/contexts/dashboardContext';
-import { Thermometer, Cpu, AlertTriangle, LucideIcon } from "lucide-react";
+import { Thermometer, Cpu, AlertTriangle } from "lucide-react";
 
 function App() {
   const { isLoading } = useContext(DashboardContext);
