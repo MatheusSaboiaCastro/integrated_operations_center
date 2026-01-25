@@ -36,33 +36,36 @@ function App() {
   };
 
   const getColorByTemperature = (temp: number): string => {
-    if (temp < 20) return 'rgba(79, 158, 234, 1)'; // Azul - frio
-    if (temp < 24) return 'rgba(45, 183, 164, 1)'; // Verde - ideal
-    if (temp < 28) return 'rgba(255, 193, 7, 1)';  // Amarelo - morno
-    return 'rgba(227, 108, 57, 1)';                // Vermelho - quente
+    if (temp < 20) return 'rgba(79, 158, 234, 1)';   
+    if (temp < 24) return 'rgba(45, 183, 164, 1)';   
+    if (temp < 28) return 'rgba(255, 193, 7, 1)';    
+    return 'rgba(227, 108, 57, 1)';                  
+  };
+
+  const createTemperatureGradient = (context: any) => {
+    const chart = context.chart;
+    const {ctx, chartArea} = chart;
+    if (!chartArea) return 'rgba(75, 192, 192, 0.2)';
+    
+    const gradient = ctx.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
+    gradient.addColorStop(0, 'rgba(79, 158, 234, 0.3)');      // Azul - Frio
+    gradient.addColorStop(0.33, 'rgba(45, 183, 164, 0.5)');   // Verde - Ideal
+    gradient.addColorStop(0.66, 'rgba(255, 193, 7, 0.5)');    // Amarelo - Morno
+    gradient.addColorStop(1, 'rgba(227, 108, 57, 0.6)');      // Vermelho - Quente
+    return gradient;
   };
 
   const chartLineData: ChartData<'line'> = {
     labels: last7DaysAverage.map(item => {
-      const date = new Date(item.date);
+      const date = new Date(item.date + 'T00:00:00');
       return `${String(date.getDate()).padStart(2, '0')}/${String(date.getMonth() + 1).padStart(2, '0')}`;
     }),
     datasets: [
       {
         label: 'Temperatura Média (°C)',
         data: last7DaysAverage.map(item => item.average),
-        borderColor: colors.chartLine,
-        backgroundColor: (context: any) => {
-          const chart = context.chart;
-          const {ctx, chartArea} = chart;
-          if (!chartArea) return 'rgba(75, 192, 192, 0.2)';
-          
-          const gradient = ctx.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
-          gradient.addColorStop(0, 'rgba(79, 158, 234, 0.3)');
-          gradient.addColorStop(0.5, 'rgba(45, 183, 164, 0.5)');
-          gradient.addColorStop(1, 'rgba(227, 108, 57, 0.6)');
-          return gradient;
-        },
+        borderColor: createTemperatureGradient,
+        backgroundColor: createTemperatureGradient,
         borderWidth: 3,
         tension: 0.4,
         fill: true,

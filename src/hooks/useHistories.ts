@@ -18,15 +18,15 @@ export function useHistories() {
         });
         
         const dailyAverages: { date: string; average: number }[] = [];
-        const dates = [
-            '2026-01-17',
-            '2026-01-18',
-            '2026-01-19',
-            '2026-01-20',
-            '2026-01-21',
-            '2026-01-22',
-            '2026-01-23'
-        ];
+        
+        const today = new Date();
+        const dates: string[] = [];
+        for (let i = 7; i >= 1; i--) {
+            const date = new Date(today);
+            date.setDate(today.getDate() - i);
+            const dateString = date.toISOString().split('T')[0];
+            dates.push(dateString);
+        }
         
         dates.forEach(dayKey => {
             let average = 0;

@@ -4,6 +4,13 @@ import { ChartData } from 'chart.js/dist/types/index';
 
 export const LineChart = ({data}:{data: ChartData<'line'>}) => {
   const colors = useColors();
+
+  const temperatureRanges = [
+    { range: '< 20°C', label: 'Frio', color: 'rgba(79, 158, 234, 1)' },
+    { range: '20-24°C', label: 'Ideal', color: 'rgba(45, 183, 164, 1)' },
+    { range: '24-28°C', label: 'Morno', color: 'rgba(255, 193, 7, 1)' },
+    { range: '≥ 28°C', label: 'Quente', color: 'rgba(227, 108, 57, 1)' }
+  ];
   
   const getFontSize = () => {
     const width = window.innerWidth;
@@ -14,8 +21,8 @@ export const LineChart = ({data}:{data: ChartData<'line'>}) => {
 
   const getTitle = () => {
     const width = window.innerWidth;
-    if (width < 640) return ['Temperatura (últimos 7 dias)', 'Zona Ideal: 20-24°C'];
-    return 'Monitoramento de Temperatura últimos 7 dias | Zona Ideal: 20-24°C';
+    if (width < 640) return ['Temperatura Média', 'Zona Ideal: 20-24°C'];
+    return 'Temperatura Média últimos 7 dias | Zona Ideal: 20-24°C';
   };
 
   const fontSize = getFontSize();
@@ -25,15 +32,7 @@ export const LineChart = ({data}:{data: ChartData<'line'>}) => {
     maintainAspectRatio: false,
     plugins: {
       legend: {
-        position: 'top' as const,
-        labels: {
-          color: colors.textPrimary,
-          font: {
-            size: fontSize.legend
-          },
-          padding: window.innerWidth < 640 ? 8 : 12,
-          boxWidth: window.innerWidth < 640 ? 30 : 40,
-        }
+        display: false
       },
       title: {
         display: true,
@@ -95,5 +94,35 @@ export const LineChart = ({data}:{data: ChartData<'line'>}) => {
     },
   };
 
-  return <Line options={options} data={data} />;
+  return (
+    <div className="w-full h-full flex flex-col">
+      <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4 px-2">
+        <div className="flex items-center gap-2">
+          <div 
+            className="h-3 w-20 sm:w-32 rounded"
+            style={{
+              background: 'linear-gradient(to right, rgba(79, 158, 234, 1), rgba(45, 183, 164, 1), rgba(255, 193, 7, 1), rgba(227, 108, 57, 1))'
+            }}
+          />
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs sm:text-sm">
+          {temperatureRanges.map((item, index) => (
+            <div key={index} className="flex items-center gap-1.5">
+              <div 
+                className="w-3 h-3 rounded-full" 
+                style={{ backgroundColor: item.color }}
+              />
+              <span style={{ color: colors.textSecondary }}>
+                {item.range} - {item.label}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+      
+      <div className="flex-1 min-h-0">
+        <Line options={options} data={data} />
+      </div>
+    </div>
+  );
 };;
