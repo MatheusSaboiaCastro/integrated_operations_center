@@ -48,7 +48,7 @@ export function DashboardProvider({ children }: DashboardProviderProps) {
         if (selectedLocationId === 'todos') {
             return allHistory;
         }
-        return allHistory.filter(h => h.locationId === selectedLocationId);
+        return allHistory.filter(history => history.locationId === selectedLocationId);
     }, [allHistory, selectedLocationId]);
 
     const fetchData = async () => {
@@ -75,7 +75,7 @@ export function DashboardProvider({ children }: DashboardProviderProps) {
     const updateSensor = async (id: string, data: Sensor) => {
         try {
             const updatedSensor = await sensorService.update(id, data);
-            setAllSensors(prev => prev.map(s => s.id === id ? updatedSensor : s));
+            setAllSensors(prev => prev.map(sensor => sensor.id === id ? updatedSensor : sensor));
         } catch (err) {
             setError('Failed to update sensor');
             throw err;
